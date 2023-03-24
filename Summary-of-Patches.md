@@ -4,6 +4,8 @@ Not all options are available for every Minecraft version, as some patches are o
 
 I will try my best to keep this up to date, but some new patches may take a while to get added.
 
+The most important optimizations (based on my personal observations when profiling) are marked with "A key optimization" in their description. I mention this to avoid a repeat of the Rubidium dilemna in which `mixin.features.chunk_rendering` is turned off, when that brings most of the mod's benefits.
+
 # Performance Improvements
 
 ## `perf.async_jei`
@@ -116,7 +118,15 @@ This change was removed by Forge in 1.18, but then a similar patch was added *ag
 
 ## `perf.sync_executor_sleep`
 
+All versions. Avoids having the main thread spin idly consuming one CPU core while waiting for the modloading workers to finish.
 
+## `perf.thread_priorities`
+
+All versions. Adjusts the worker and server thread priorities to be lower than the client thread. This helps improve FPS stability on machines with few CPU cores, provided that the Java implementation in use respects priorities.
+
+## `perf.use_integrated_resources`
+
+Mostly for 1.16. Patches JEResources to use the integrated server's loot table data if playing singleplayer, rather than pointlessly reloading loot tables. Saves a couple more seconds during JEI startup.
 
 # Bugfixes
 
