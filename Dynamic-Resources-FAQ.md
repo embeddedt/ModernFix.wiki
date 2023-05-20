@@ -12,6 +12,8 @@ mixin.perf.dynamic_resources=true
 
 Should you encounter any issues, it can be disabled by undoing this change. Modpacks which have tested dynamic resources and found it to work well are encouraged to turn this option on. The compatibility issues are not related to specific players' hardware.
 
+The most likely issues you will encounter with dynamic resources are a crash on startup or missing textures on some models.
+
 # Hasn't this been done before?
 
 Yes, back in 1.12's prime there was a branch of [VanillaFix](https://github.com/DimensionalDevelopment/VanillaFix/tree/1.0.10) that implemented a similar optimization. However that patch was unfortunately never developed to completion, and does not work properly with a lot of mods. In contrast, ModernFix is receiving active development, is available for newer versions of the game, and (from what I can tell) works with the vast majority of mods without any additional tweaks being required.
