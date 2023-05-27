@@ -1,10 +1,12 @@
 A common problem with many performance mods is that the changes they make to the game are unclear. This documentation aims to rectify that by providing an explanation for each mixin option. It is aimed towards mod developers/players familiar with Minecraft internals, although it should still be a useful guide for those trying to understand what the various options in `modernfix-mixins.properties` do.
 
-Not all options are available for every Minecraft version, as some patches are only needed on certain versions.
+Not all of the options below will be listed and/or function on every Minecraft version. Some patches are only needed/relevant to certain versions.
 
 I will try my best to keep this up to date, but some new patches may take a while to get added.
 
 The most important optimizations (based on my personal observations when profiling) are marked with "A key optimization" in their description. I mention this to avoid a repeat of the Rubidium dilemna in which `mixin.features.chunk_rendering` is turned off, when that brings most of the mod's benefits.
+
+**Options are generally on by default unless specified otherwise. You should not change them from their defaults unless you understand exactly what the option does.**
 
 # Performance Improvements
 
@@ -15,6 +17,10 @@ The most important optimizations (based on my personal observations when profili
 ## `perf.async_locator`
 
 1.16 only. Backports the Async Locator mod's patches to eliminate server freezes associated with `/locate`, loot table generation, etc.
+
+## `perf.biome_zoomer`
+
+1.16 only. Minor optimization to improve the performance of the biome zoomer using logic from 1.18.
 
 ## `perf.blast_search_trees`
 
@@ -48,25 +54,49 @@ All versions. Many mods ship outdated structure files, which requires the game t
 
 All versions. Reduces log spam and possibly slightly improves loading speed by not printing the stacktraces for some commonly thrown exceptions during datapack reload (e.g. missing items in loot tables/recipes). The message is still printed.
 
+## `perf.dedicated_reload_executor`
+
+All versions. Moves resource pack and data pack reloading to a dedicated worker pool instead of using the default `Worker-Main` threads. This allows mods to Smooth Boot to still potentially improve singleplayer performance at runtime while not slowing down launch due to a limited thread count.
+
 ## `perf.deduplicate_location`
 
 All versions, but disabled by default due to load time impact. Deduplicates resource location namespaces and paths. This saves RAM but also increases the cost of constructing a new `ResourceLocation` by quite a bit.
+
+## `perf.dynamic_dfu`
+
+All versions. Modifies DFU initialization to happen the first time something needs to be upgraded. This sounds similar to LazyDFU but is distinctly implemented, as it avoids loading *any* DFU classes/data structures, while LazyDFU only disables rule optimization. Essentially, this option is a safer version of DataFixerSlayer as it will still load DFU when needed.
+
+You should typically continue to use LazyDFU even with this option enabled, as otherwise DFU rule optimization will cause lag.
+
+## `perf.dynamic_resources`
+
+All versions. See https://github.com/embeddedt/ModernFix/wiki/Dynamic-Resources-FAQ.
+
+## `perf.dynamic_structure_manager`
+
+All versions. Allows the game to unload structure files after generation concludes instead of keeping them loaded forever.
 
 ## `perf.fast_registry_validation`
 
 All versions. Forge needlessly looks up a method via reflection every single time a registry is validated. This patch simply caches the returned value since it will be the same every time.
 
-## `perf.faster_baking`
+## `perf.faster_font_loading`
 
-All versions. These patches aim to optimize the model baking process. The process of building a lookup cache from `BlockState` to `BakedModel` is now done in parallel. The model bakery also attempts to avoid baking some models at startup if possible, and instead bake them on first use.
+All versions. Optimizes the font renderer to load fonts faster, speeding up resource reload.
 
-## `perf.faster_singleplayer_load`
+## `perf.faster_item_rendering`
 
-1.16 only, disabled by default. An experimental optimization to improve startup efficiency by letting the player join the integrated server *before* spawn chunks are loaded, in order to kickstart background processes like recipe & tag syncing while the loading screen is being shown. Ultimately I abandoned this as it's more effective to just use Ksyxis, and I have not seen any compatibility issues when doing so.
+All versions. Avoids rendering the sides of items in GUIs. (Yes, vanilla appears to do that.)
+
+This can triple FPS with a mod like REI/JEI installed on weaker GPUs, if enough items are visible. Disabled by default since it's new and not tested much, but should be safe. The most likely issue is items being completely invisible in GUIs, or appearing flat in the world.
+
+## `perf.faster_texture_loading`
+
+All versions pre 1.19.4. Avoids reading textures twice (the first time using a very slow code path) and instead does one faster load (similar to 1.19.3+).
 
 ## `perf.faster_texture_stitching`
 
-All versions. Enables the game to use a faster texture stitching system originally written by SuperCoder79 for lwjgl3ify on 1.7.10, which can save some time during loading.
+All versions. Enables the game to use a faster texture stitching system originally written by SuperCoder79 for lwjgl3ify on 1.7.10, which can save some time during loading. Rarely, it's been reported to cause weird artifacts on blocks or in GUIs, this may be a Sodium bug.
 
 ## `perf.jeresources_startup`
 
@@ -76,13 +106,17 @@ All versions. Enables the game to use a faster texture stitching system original
 
 1.16 only. Optimizations to KubeJS to avoid needless `ItemStack` copying, etc., which reduces the time taken to load datapacks.
 
+## `perf.model_optimizations`
+
+All versions. Implements optimizations to speed up the model loading process.
+
+## `perf.nbt_memory_usage`
+
+All versions. Uses a more efficient backing map for compound NBT tags that deduplicates key names and also uses an array map for very small compounds. This reduces the overhead of storing many compound tags in memory.
+
 ## `perf.nuke_empty_chunk_sections`
 
 1.16 only, inspired by Hydrogen. Avoids storing chunk sections that are full of air in memory, instead marking them as empty.
-
-## `perf.parallelize_model_loading`
-
-All versions. Despite the name, this option does not (yet) parallelize model loading, although it does load blockstate JSON files from disk in parallel, and implements many microoptimizations to speed this process up as much as possible. Further developments in this area to come.
 
 ## `perf.reduce_blockstate_cache_rebuilds`
 
@@ -98,13 +132,21 @@ This should not have any impact on TPS after startup concludes.
 
 All versions. Removes the biome temperature cache as Lithium does on modern versions.
 
-## `perf.resourcepacks`/`perf.modern_resourcepacks`
+## `perf.resourcepacks`
 
-1.16 & 1.18 only. **A key optimization.** Launches on modern versions are heavily bottlenecked by filesystem access. Many requests are frequently made to resource packs to list resources or check if a given resource exists, and each of these result in a very slow file API call.
+All versions. **A key optimization.** Launches on modern versions are heavily bottlenecked by filesystem access. Many requests are frequently made to resource packs to list resources or check if a given resource exists, and each of these result in a very slow file API call.
 
 ModernFix completely eliminates most of the bottleneck here by simply caching a listing of all resources that exist within mod-provided and vanilla resourcepacks. The cache is rebuilt on resource reload (except for the vanilla resources, since they should never change while the game is running).
 
 There are no known compatibility issues with this patch except for OptiFine (its CTM resources do not load correctly). However I do not recommend using OptiFine in any scenario, as it adds several minutes to launch time by itself and is not tested with ModernFix at all.
+
+## `perf.reuse_datapacks`
+
+1.16 only. Attempts to speed up switching between singleplayer worlds by skipping the datapack reload when possible. May cause compatibility issues with some mods, but is currently enabled by default.
+
+## `perf.rewrite_registry`
+
+All versions. **Currently semi-broken.** Aggressively replaces some internals of the Forge registry system with faster versions, however it currently causes freezes when loading some modpacks. Off by default for obvious reasons.
 
 ## `perf.skip_first_datapack_reload`
 
@@ -115,6 +157,10 @@ In the middle of the 1.16 development cycle, Forge patched the game to reload da
 ModernFix makes the necessary changes to avoid this reload, based on the unfinished Forge PR [#8163](https://github.com/MinecraftForge/MinecraftForge/pull/8163).
 
 This change was removed by Forge in 1.18, but then a similar patch was added *again* in 1.19 to fix mod datapacks not being loaded when creating new singleplayer worlds. Fortunately, the issue is localized to the world creation screen in 1.19, and existing worlds only require a single reload. However, this still doubles the length of the lag spike when clicking "Create New World" in 1.19, and so ModernFix again makes changes to not perform a redundant reload.
+
+## `perf.state_definition_construct`
+
+All versions. Enabled only if FerriteCore is installed. Takes advantage of FerriteCore's handling of blockstates to speed up their creation. This can help speed up launch with mods that add lots of blockstates, such as furniture mods.
 
 ## `perf.sync_executor_sleep`
 
@@ -146,9 +192,9 @@ This option fixes a deadlock that can occur if an exception is thrown while proc
 
 **Experimental**, not enabled by default. An attempted fix for the memory leak issue that occurs after playing long enough on 1.16.
 
-## `bugfix.structure_manager_crash`
+## `bugfix.paper_chunk_patches`
 
-1.16 only, fixes a CME that can occur during worldgen when using newer Java versions.
+1.18 and newer. **A key optimization.** Ports a patch from Paper that fixes issues on 1.17 with chunkloading requiring huge amounts of memory and generating many `CompletableFuture` instances. 1.18+ are now able to load worlds on only 400MB of memory like 1.16 could.
 
 ## `bugfix.tf_cme_on_load`
 
@@ -167,4 +213,8 @@ Normally off, can be enabled to force the raw stack trace to be dumped to the lo
 # `feature.measure_time`
 
 Uses a couple injections to measure world load time, datapack reload time, resource reload time, bootstrap time, and adds the necessary hooks to enable vanilla's unused profiler logic for resource reloading if so configured.
+
+# `feature.spam_thread_dump`
+
+**To be used for debugging purposes only.** Causes a thread dump to be output to the log every 60 seconds. This can help to diagnose unexplained freezes during loading/gameplay.
 
