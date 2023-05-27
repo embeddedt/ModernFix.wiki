@@ -202,15 +202,15 @@ Patches Twilight Forest to perform non-thread-safe client setup using the main t
 
 # Features
 
-# `feature.branding`
+## `feature.branding`
 
 Adds ModernFix to the branding list on the title screen, and also to the F3 screen.
 
-# `feature.direct_stack_trace`
+## `feature.direct_stack_trace`
 
 Normally off, can be enabled to force the raw stack trace to be dumped to the log when a crash occurs. Occasionally vanilla's crash report system fails to work properly and gives an entirely irrelevant stack trace/report.
 
-# `feature.measure_time`
+## `feature.measure_time`
 
 Uses a couple injections to measure world load time, datapack reload time, resource reload time, bootstrap time, and adds the necessary hooks to enable vanilla's unused profiler logic for resource reloading if so configured.
 
