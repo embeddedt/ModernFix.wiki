@@ -214,7 +214,7 @@ Normally off, can be enabled to force the raw stack trace to be dumped to the lo
 
 Uses a couple injections to measure world load time, datapack reload time, resource reload time, bootstrap time, and adds the necessary hooks to enable vanilla's unused profiler logic for resource reloading if so configured.
 
-# `feature.spam_thread_dump`
+## `feature.spam_thread_dump`
 
 **To be used for debugging purposes only.** Causes a thread dump to be output to the log every 60 seconds. This can help to diagnose unexplained freezes during loading/gameplay.
 
