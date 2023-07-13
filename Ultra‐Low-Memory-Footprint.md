@@ -15,6 +15,6 @@ mixin.perf.remove_spawn_chunks=true
 1. Launch game, reduce render distance to 4 chunks or less.
 1. Join a multiplayer server like Hypixel, you should be able to move around without stutter and major FPS drops.
 
-You should also be able to play vanilla singleplayer by bumping the heap to 192MB (tested on 1.18.2, results should be similar on other versions). A few minor features will be impacted, such as spawn chunks and the Unicode font being disabled. Simply remove those lines if these are important to you.
+You should also be able to play vanilla singleplayer by bumping the heap to 192MB (tested on 1.18.2, results should be similar on other versions). A few minor features will be impacted, such as spawn chunks and the Unihex font being disabled (**this will make many fancy characters on Hypixel not render**). Simply remove those lines if these are important to you.
 
-These options may or may not work reliably in larger modpacks, hence why they are not enabled by default.
+These options may or may not work reliably in larger, heavily modded packs, hence why they are not enabled by default.
