@@ -1,3 +1,5 @@
+This page aims to provide a guide for playing vanilla Minecraft on the absolute least memory possible. Many of these steps will also apply to modded, but you may need to remove some config options suggested below if they cause crashes.
+
 ## Setup instructions
 
 1. Create a fresh MC instance on a version supported by ModernFix and install Fabric. For my tests I used Java 17. I don't think the specific JVM is important but I used Temurin.
@@ -18,3 +20,5 @@ mixin.perf.remove_spawn_chunks=true
 You should also be able to play vanilla singleplayer by bumping the heap to 192MB (tested on 1.18.2, results should be similar on other versions). A few minor features will be impacted, such as spawn chunks and the Unihex font being disabled (**this will make many fancy characters on Hypixel not render**). Simply remove those lines if these are important to you.
 
 These options may or may not work reliably in larger, heavily modded packs, hence why they are not enabled by default.
+
+**Quilt users:** I recommend using Fabric instead of Quilt for the best low memory experience, as Quilt Loader has additional overhead. However, if you do wish to use Quilt, and experience OutOfMemoryErrors when playing modded games on small heaps, add `-Dloader.transform_cache.disable_optimised_compression=true` to your Java arguments and retry.
