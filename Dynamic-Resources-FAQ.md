@@ -14,8 +14,6 @@ Should you encounter any issues, it can be disabled by undoing this change. Modp
 
 The most likely issues you will encounter with dynamic resources are a crash on startup or missing textures on some models.
 
-**Note that this feature is currently more stable and has received more testing on Forge than Fabric.**
-
 # Hasn't this been done before?
 
 Yes, back in 1.12's prime there was a branch of [VanillaFix](https://github.com/DimensionalDevelopment/VanillaFix/tree/1.0.10) that implemented a similar optimization. That patch was unfortunately never developed to completion, and had compatibility issues with a lot of mods. In contrast, ModernFix is receiving active development, is available for newer versions of the game, and (from what I can tell) works with the vast majority of mods without any additional tweaks being required.
