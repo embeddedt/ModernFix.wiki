@@ -18,4 +18,6 @@ The most likely issues you will encounter with dynamic resources are a crash on 
 
 # Hasn't this been done before?
 
-Yes, back in 1.12's prime there was a branch of [VanillaFix](https://github.com/DimensionalDevelopment/VanillaFix/tree/1.0.10) that implemented a similar optimization. However that patch was unfortunately never developed to completion, and does not work properly with a lot of mods. In contrast, ModernFix is receiving active development, is available for newer versions of the game, and (from what I can tell) works with the vast majority of mods without any additional tweaks being required.
+Yes, back in 1.12's prime there was a branch of [VanillaFix](https://github.com/DimensionalDevelopment/VanillaFix/tree/1.0.10) that implemented a similar optimization. That patch was unfortunately never developed to completion, and had compatibility issues with a lot of mods. In contrast, ModernFix is receiving active development, is available for newer versions of the game, and (from what I can tell) works with the vast majority of mods without any additional tweaks being required.
+
+(If you happen to be interested in dynamic model loading on 1.12, consider checking out [VintageFix](https://legacy.curseforge.com/minecraft/mc-mods/vintagefix).)
