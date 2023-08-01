@@ -21,4 +21,4 @@ You should also be able to play vanilla singleplayer by bumping the heap to 192M
 
 These options may or may not work reliably in larger, heavily modded packs, hence why they are not enabled by default.
 
-**Quilt users:** I recommend using Fabric instead of Quilt for the best low memory experience, as Quilt Loader has additional overhead. However, if you do wish to use Quilt, and experience OutOfMemoryErrors when playing modded games on small heaps, add `-Dloader.transform_cache.disable_optimised_compression=true` to your Java arguments and retry.
+**Quilt users:** I recommend using Fabric instead of Quilt for the best low memory experience, as Quilt Loader has additional overhead. However, if you do wish to use Quilt, and experience OutOfMemoryErrors when playing modded games on small heaps, make sure you are using Loader version 0.20.0-beta.5 or later, add `-Dloader.transform_cache.disable_optimised_compression=true -Dloader.zipfs.use_temp_file=true` to your Java arguments and retry.
