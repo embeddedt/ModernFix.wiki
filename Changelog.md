@@ -1,0 +1,20 @@
+I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
+
+# 5.5.0
+
+From a user perspective, this is a minor release with mostly inconsequential bugfixes and feature additions.
+
+* Users will note that documentation has now been written for all of the existing options in the 5.4.x series; this documentation is available both through the config menu in-game and on the wiki's patch summary pages.
+* The CoFH Core patch has been improved so it will work with very outdated versions of CoFH Core as well, this should fix the rare crashes that were still happening to a few users.
+* On Forge, mods using custom model bake events will load a bit faster with dynamic resources enabled now compared to in the previous release.
+* On 1.16.5, the patch to skip reloading datapacks when in singleplayer (`reuse_datapacks`) has been disabled by default, due to it breaking some obscure mods. Packs that have not experienced issues with this option enabled are encouraged to re-enable it. Defaults are chosen for compatibility reasons.
+* There have been some improvements made to registry speed as part of ongoing work towards better support for huge quantities of items/blocks (e.g. 1 million).
+* The ModernFix branding in F3 has been moved to the right side of the screen to be consistent with other mods.
+* The code to track game load/world joining has been rewritten, and should now work more reliably on Fabric.
+* The creative search tree optimization now more closely emulates some vanilla quirks in order to prevent weird issues with mods (e.g. [Gateways To Eternity](https://github.com/Shadows-of-Fire/GatewaysToEternity/issues/29)).
+
+From a development perspective there have been quite a few changes, notably:
+
+* On Fabric, ModernFix no longer depends on any Fabric API modules, and thus no longer ships them. This is mostly useful for players attempting to run released versions on snapshots that break Fabric API, but it should also reduce the file size a bit. It also allows ModernFix to more easily be updated to snapshots.
+* All dependency on Architectury Loom-specific development functionality was removed. This means the `ModernFixPlatformHooks` class received substantial changes. You should not be depending on this class from other mods.
+* The game is now configured to use a heap size of 512MB within dev by default.
