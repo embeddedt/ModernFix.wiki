@@ -1,5 +1,14 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.6.0
+
+Much smaller release than 5.5.0 but a few key additions:
+
+* Access transformers are now forcefully injected on Forge even if a mod loading error occurs. This will prevent weird `IllegalAccessError` crash reports when mods have [mixins that depend on ATs](https://github.com/neoforged/NeoForge/issues/43) and still show the Forge mod loading error screen.
+* Fixed a crash that occurs right after displaying the mod loading error screen due to an oversight in ModernFix. Oops.
+* Some edge cases in dynamic model loading have been fixed.
+* **Config file watching has been disabled when `mixin.bugfix.fix_config_crashes` is on (on by default).** This will fix weird corruption issues when relaunching the game or using Notepad++. You will now be prompted in the log to manually run `/mfrc` or `/mfsrc` to reload configs on the client/server respectively.
+
 # 5.5.0
 
 From a user perspective, this is a minor release with mostly inconsequential bugfixes and feature additions.
