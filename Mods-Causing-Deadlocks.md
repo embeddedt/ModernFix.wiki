@@ -2,3 +2,4 @@ The following mods are known to cause chunk system deadlocks under some circumst
 
 * [Twigs](https://github.com/N1nn1/twigs/issues/6) (may not occur without Wilder Wild)
 * [Et Cetera](https://github.com/N1nn1/etcetera/issues/28) (may not occur without Wilder Wild)
+* Valhelsia Structures in 1.16.5 - fixed if ModernFix is installed
