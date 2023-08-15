@@ -11,3 +11,7 @@ The most important optimizations (based on my personal observations when profili
 Choose a version: 
 
 * [1.16](https://github.com/embeddedt/ModernFix/wiki/1.16-Summary-of-Patches)
+* [1.18.2](https://github.com/embeddedt/ModernFix/wiki/1.18.2-Summary-of-Patches)
+* [1.19.2](https://github.com/embeddedt/ModernFix/wiki/1.19.2-Summary-of-Patches)
+* [1.19.4](https://github.com/embeddedt/ModernFix/wiki/1.19.4-Summary-of-Patches)
+* [1.20.1](https://github.com/embeddedt/ModernFix/wiki/1.20-Summary-of-Patches)
