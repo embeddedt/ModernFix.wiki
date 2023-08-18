@@ -2,7 +2,7 @@ I will try to write informal changelogs here for important releases (i.e. minor/
 
 # 5.6.0
 
-Much smaller release than 5.5.0 but a few key additions:
+Much smaller release than 5.5.0 but a few key additions (including a change to Forge config mechanics):
 
 * Access transformers are now forcefully injected on Forge even if a mod loading error occurs. This will prevent weird `IllegalAccessError` crash reports when mods have [mixins that depend on ATs](https://github.com/neoforged/NeoForge/issues/43) and still show the Forge mod loading error screen.
 * Fixed a crash that occurs right after displaying the mod loading error screen due to an oversight in ModernFix. Oops.
