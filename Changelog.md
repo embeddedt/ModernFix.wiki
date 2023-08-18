@@ -1,5 +1,18 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.7.0
+
+* Added button in the config screen that takes you directly to the wiki page.
+* Disabled the config reload message since it's difficult to make work correctly.
+* Improved memory usage of the canonizing NBT map.
+* Added a feature to show time before Minecraft bootstrap begins running. This will be useful for improving the early startup times of (Neo)Forge in future releases.
+* Added feature to clear chunk data when changing dimensions or switching worlds on the client; this helps mitigate memory leaks in other mods.
+* Added workaround for mods causing deadlocks in `BlockStateBase.getOffset`, this should help with some worldgen crashes.
+* Improved compatibility with mods manipulating the vanilla blockstate cache logic.
+* Added warning/error when Continuity & dynamic resources are used together on 1.18.2 & 1.19.2.
+* Made extended stacktraces from the ModernFix watchdog a bit easier to read.
+* Fix crash with Custom Machinery when dynamic resources is enabled.
+
 # 5.6.0
 
 Much smaller release than 5.5.0 but a few key additions (including a change to Forge config mechanics):
