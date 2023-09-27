@@ -1,5 +1,9 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.7.5
+
+* Fix a fairly major issue on 1.20.1+ where blocks might not have been considered as solid when the game first starts. This could cause worlds to generate incorrectly.
+
 # 5.7.0
 
 * Added button in the config screen that takes you directly to the wiki page.
