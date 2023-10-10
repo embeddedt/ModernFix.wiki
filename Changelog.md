@@ -1,5 +1,13 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.8.1
+
+5.8.0 contains an experimental sound patch that causes sound to not work on some Minecraft versions. Please update to 5.8.1, which disables this by default.
+
+* Prevent Forge clients from crashing when connecting to a vanilla server if a mod is installed that adds a custom recipe book type (https://github.com/neoforged/NeoForge/issues/150).
+* Fix excessive network traffic when sitting in a vehicle on Forge (https://github.com/neoforged/NeoForge/issues/169).
+* Clean up some code to fix an occasional launch crash that occurs for some people when using ModernFix.
+
 # 5.7.5
 
 * Fix a fairly major issue on 1.20.1+ where blocks might not have been considered as solid when the game first starts. This could cause worlds to generate incorrectly.
