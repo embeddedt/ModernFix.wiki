@@ -1,5 +1,16 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.9.0
+
+5.9 is a fairly small release, but still includes several important patches.
+
+* **Important note for 1.16 users:** the asynchronous JEI patch is no longer enabled by default, to keep behavior consistent across all supported Minecraft versions. Depending on the number of mods installed, this patch can actually make performance *worse* initially, as the JEI loading is so CPU-intensive that playing the game is not really enjoyable until it finishes. Feel free to re-enable it in your config if you did not experience any problems; the option is at the top of the config screen. There is no change for 1.18+, as this feature was never ported beyond 1.16.
+* Improve reliability of the buffer builder leak fix (thanks Moulberry). This should resolve EXCEPTION_ACCESS_VIOLATION crashes with some mod sets.
+* Fixed several issues when using Forgified Fabric API with dynamic resources enabled.
+* Re-enable dynamic sound unloading by default.
+* Config screen no longer scrolls to the top after returning from an info page.
+* Applied the same security patch as [Fabric Loader 0.14.24](https://github.com/FabricMC/fabric-loader/releases/tag/0.14.24) on Forge, to protect users of legacy Forge versions.
+
 # 5.8.1
 
 5.8.0 contains an experimental sound patch that causes sound to not work on some Minecraft versions. Please update to 5.8.1, which disables this by default.
