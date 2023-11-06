@@ -1,5 +1,14 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.9.1
+
+This release:
+* rewrites some of the logic for `dynamic_resources` on Forge to improve compatibility with mods running via Sinytra Connector,
+* fixes removing dimension mods on Forge 1.20.1 causing the game to refuse to load any existing worlds,
+* works around Embers Rekindled being incompatible with dynamic resources on 1.20.1,
+* adds a patch to speed up skull rendering slightly (thanks Phoenix-Starlight), and
+* fixes Refined Storage covers rendering as a missing model when dynamic resources is on.
+
 # 5.9.0
 
 5.9 is a fairly small release, but still includes several important patches.
