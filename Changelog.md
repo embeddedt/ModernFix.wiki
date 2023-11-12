@@ -2,7 +2,7 @@ I will try to write informal changelogs here for important releases (i.e. minor/
 
 # 5.9.3
 
-Fixes a warning message sometimes spamming the log and fixes a launch time regression on 1.20+ introduced in 5.9.1.
+Fixes a warning message sometimes spamming the log and fixes a launch time regression on Forge 1.20+ introduced in 5.9.1.
 
 # 5.9.1
 
