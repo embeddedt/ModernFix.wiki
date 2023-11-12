@@ -1,5 +1,9 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.9.3
+
+Fixes a warning message sometimes spamming the log and fixes a launch time regression on 1.20+ introduced in 5.9.1.
+
 # 5.9.1
 
 This release:
