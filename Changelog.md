@@ -1,5 +1,19 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.10.0
+
+* Fix ModernFix's resource pack optimization having issues with double slashes (//) in paths
+* Suppress log messages caused by client mixins trying to load on dedicated servers
+* Fix a Forge oversight that causes excessive memory allocation with some mod setups
+* Fix some parity issues with dynamic resources' model registry emulation on 1.20+
+* Fix a crash with Forge 47.2.16+
+* Fix config screen rendering incorrectly on 1.20.2
+* Ported to Forge 1.20.2 (thanks to @TonimatasDEV)
+
+5.10 will likely be the last release series that supports 1.20.2.
+
+In 1.20.3, ModernFix will shift to supporting Fabric & NeoForge only. Forge will continue to be supported on 1.20.1 and older.
+
 # 5.9.3
 
 Fixes a warning message sometimes spamming the log and fixes a launch time regression on Forge 1.20+ introduced in 5.9.1.
