@@ -1,5 +1,11 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.11.0
+
+This release largely eliminates the bottleneck dynamic resources introduced to chunk meshing & item rendering. If you do not use dynamic resources, not much happened here, sorry. :(
+
+There was also a minor optimization introduced to a Forge registry method that is used in relatively hot code.
+
 # 5.10.0
 
 * Fix ModernFix's resource pack optimization having issues with double slashes (//) in paths
