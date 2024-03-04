@@ -1,5 +1,9 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.14.0
+
+This release introduces some minor performance improvements to Forge registries (on 1.20.1 and older), a workaround for `Pose stack not empty` errors, and an **optional** feature toggle that disables chat message signing (you may not be able to join servers that require it if this is enabled).
+
 # 5.12.0
 
 This release fixes some concurrency issues in Forge's model data manager on 1.20.1 and older. (The NeoForge 1.20.4+ model data manager was redesigned, and has none of these flaws.)
