@@ -1,5 +1,17 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.15.0 (upcoming)
+
+* Improve performance of dynamic resources when many threads are concurrently trying to retrieve block models
+* Fix a crash with OptiFine installed
+* Disable stalled chunkload detection by default, as it rarely seems to be a problem anymore, and the detection logic might reduce performance in some cases
+* Improve launch time when dynamic resources is enabled on Forge
+* Reduce overhead in chunk ticking on 1.18+
+* Reduce overhead of Forge event for collecting potential mob spawns
+* Work around a bug in Forge's config library that causes excessive background resource usage
+* Fix a crash on NeoForge 20.4 caused by an oversight when porting
+* Fix a crash when using CTM on NeoForge 20.4
+
 # 5.14.0
 
 This release introduces some minor performance improvements to Forge registries (on 1.20.1 and older), a workaround for `Pose stack not empty` errors, and an **optional** feature toggle that disables chat message signing (you may not be able to join servers that require it if this is enabled).
