@@ -1,6 +1,6 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
-# 5.15.0 (upcoming)
+# 5.15.0
 
 * Improve performance of dynamic resources when many threads are concurrently trying to retrieve block models
 * Fix a crash with OptiFine installed
@@ -11,6 +11,7 @@ I will try to write informal changelogs here for important releases (i.e. minor/
 * Work around a bug in Forge's config library that causes excessive background resource usage
 * Fix a crash on NeoForge 20.4 caused by an oversight when porting
 * Fix a crash when using CTM on NeoForge 20.4
+* Add bandaid to potentially work around crashes with More Culling with dynamic resources on
 
 # 5.14.0
 
