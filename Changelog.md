@@ -1,5 +1,18 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.16.0 (upcoming)
+
+* Emulate recipe book search tree when JEI/REI is installed (makes searching in the recipe book work again, results may be slightly different form vanilla)
+* Fix OptiFine options displaying translation keys on 1.18 & 1.19
+* Fix crash with Carpet when `mixin.perf.remove_spawn_chunks` is enabled and the spawn chunk radius is set to 0 in Carpet at the same time
+* Patch Mantle on 1.16 to fix ConcurrentModificationException crashes
+* Fix MC-183518 (excessive CPU usage when idle)
+* Fix optimized texture stitching algorithm creating atlases that are too large instead of crashing with an error
+* Fix `mixin.perf.clear_mixin_classinfo` causing crashes with mixins containing inner classes if enabled
+* Fix a crash when another mod errors during startup on Forge
+* Fix loot table items possibly having the wrong name on 1.16
+* Add documentation for more mixin options
+
 # 5.15.0
 
 * Improve performance of dynamic resources when many threads are concurrently trying to retrieve block models
