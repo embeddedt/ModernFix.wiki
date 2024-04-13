@@ -1,6 +1,6 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
-# 5.16.0 (upcoming)
+# 5.16.0
 
 * Emulate recipe book search tree when JEI/REI is installed (makes searching in the recipe book work again, results may be slightly different form vanilla)
 * Fix OptiFine options displaying translation keys on 1.18 & 1.19
