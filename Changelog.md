@@ -1,5 +1,10 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.17.0
+
+* Update to Minecraft 1.20.5. Support for Minecraft 1.20.4 will likely end very soon.
+* Only apply optimized texture stitching algorithm to atlases with a significant number of textures. This should prevent ModernFix from contributing to the issue where a pink line appears near the arrow buttons in JEI.
+
 # 5.16.0
 
 * Emulate recipe book search tree when JEI/REI is installed (makes searching in the recipe book work again, results may be slightly different form vanilla)
