@@ -14,4 +14,6 @@ Forge's automatic config reload system is buggy, often causing file corruption (
 
 (The log will often show `RegistryObject.get` or `mixin.perf.forge_registry_lambda.RegistryObjectMixin` as the cause.)
 
-This is not a ModernFix bug. The Forge crash report analyzer has a design flaw, and blames performance mods if a crash ever occurs in code they optimize. The "Registry object not present" error generally occurs when playing in multiplayer with mismatched mods or configs between the server and client.
+This is not a ModernFix bug. The Forge crash report analyzer has a design flaw, and blames performance mods if a crash ever occurs in code they optimize. 
+
+The "Registry object not present" error is generally caused by having mismatched mods or config files on your server and your client.
