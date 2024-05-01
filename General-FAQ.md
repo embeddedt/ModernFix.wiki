@@ -9,3 +9,7 @@ JEI's tag searching has some limitations compared to vanilla (e.g. you can't sea
 ## Why aren't my config changes detected while the game is running on Forge?
 
 Forge's automatic config reload system is buggy, often causing file corruption (e.g. "Not enough data available" errors) or excessive backup file generation. To solve this, ModernFix disables the ability for configs to automatically reload. You can reload them on a client using `/mfrc reload` and on a server using `/mfsrc reload`.
+
+## On Forge, my game crashes saying "Registry object not present", with the log showing `RegistryObject.get` or `mixin.perf.forge_registry_lambda.RegistryObjectMixin` as the cause!
+
+This is not a ModernFix bug. The Forge crash report analyzer has a design flaw, and blames performance mods if a crash ever occurs in code they optimize. The "Registry object not present" error generally occurs when playing in multiplayer with mismatched mods or configs between the server and client.
