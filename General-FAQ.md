@@ -8,7 +8,7 @@ JEI's tag searching has some limitations compared to vanilla (e.g. you can't sea
 
 ## Why aren't my config changes detected while the game is running on Forge?
 
-Forge's automatic config reload system is buggy, often causing file corruption (e.g. "Not enough data available" errors) or excessive backup file generation. To solve this, ModernFix disables the ability for configs to automatically reload. You can reload them on a client using `/mfrc reload` and on a server using `/mfsrc reload`.
+Forge's automatic config reload system is buggy, often causing file corruption (e.g. "Not enough data available" errors) or excessive backup file generation. To solve this, ModernFix disables the ability for configs to automatically reload. You can reload them on a client using `/mfrc` and on a server using `/mfsrc`.
 
 ## "Registry object not present" crash
 
