@@ -4,6 +4,7 @@ I will try to write informal changelogs here for important releases (i.e. minor/
 
 This will likely be the last release to support 1.16.5, 1.18.2, and 1.19.2.
 
+* Fix a launch crash on the latest version of Forge for 1.20.1
 * Add option to restore proper dragon flight behavior from 1.13 and older (disabled by default as it changes vanilla behavior, and will break one-cycling)
 * Fix integrated server watchdog printing error messages on laggy servers that are still ticking, but slowly (thanks KostromDan for pointing this out and providing fix suggestions)
 * Fix a potential concurrency crash in Forge 1.16
