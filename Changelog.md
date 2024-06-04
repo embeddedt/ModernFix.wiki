@@ -1,5 +1,16 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.18.0
+
+This will likely be the last release to support 1.16.5, 1.18.2, and 1.19.2.
+
+* Add option to restore proper dragon flight behavior from 1.13 and older (disabled by default as it changes vanilla behavior, and will break one-cycling)
+* Fix integrated server watchdog printing error messages on laggy servers that are still ticking, but slowly (thanks KostromDan for pointing this out and providing fix suggestions)
+* Fix a potential concurrency crash in Forge 1.16
+* Fix `remove_spawn_chunks` causing falling blocks traveling through an end portal to the world spawn point to fall into the void
+* Fix WorldEdit being unable to change biomes on 1.16
+* Fix a potential crash with Wither Storm Mod
+
 # 5.17.0
 
 * Update to Minecraft 1.20.5. Support for Minecraft 1.20.4 will likely end very soon.
