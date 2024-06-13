@@ -1,5 +1,13 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.18.1
+
+This release ports to 1.21 (support for 1.20.6 is dropped).
+
+* Dynamic resources was rewritten from the ground up due to 1.21 internal changes. Mod compatibility may initially be worse than 1.20.
+* Improve speed of resource reloads when pressing F3+T in a world with dynamic resources enabled
+* Optimize retrieval of block models from cache when dynamic resources is enabled
+
 # 5.18.0
 
 This will likely be the last release to support 1.16.5, 1.18.2, and 1.19.2.
