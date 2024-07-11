@@ -1,3 +1,5 @@
+**This feature is only available for 1.20.6 and older. It causes issues with structure generation in 1.21 and no longer offers any significant benefits with Mojang's improvements to the game over time.**
+
 Note: "mod" and "datapack" are interchangeable here.
 
 While playing you may see a warning in your game log that says a mod is "shipping outdated structure files, which can cause worldgen lag".
