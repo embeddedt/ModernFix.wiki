@@ -1,5 +1,12 @@
 I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
 
+# 5.19.0
+
+This release has two minor feature improvements:
+
+* The (undocumented) `-Dmodernfix.debugReloader=true` flag now works on datapack reloads as well as resource pack reloads. This flag causes Minecraft to print profiling data about which parts of the reload took longest.
+* On 1.21, fixed some launch time regressions compared to 1.20 when dynamic resources is enabled.
+
 # 5.18.1
 
 This release ports to 1.21 (support for 1.20.6 is dropped).
