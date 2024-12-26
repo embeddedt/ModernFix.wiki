@@ -1,4 +1,12 @@
-I will try to write informal changelogs here for important releases (i.e. minor/major versions) as I find time. Patch releases probably won't be documented here as they usually contain very small bugfixes.
+# 5.20.0
+
+Hello everyone, it's been a long time since the last minor release. There are a few noteworthy changes:
+
+* The mod has been ported to 1.21.4. Mojang substantially changed model handling since 1.21.1, so dynamic resources had to be rewritten several times. It may have some bugs and compatibility issues that aren't present on earlier Minecraft versions. Please report these.
+  * 1.20.1 and 1.21.1 are still supported and that will continue for some time. These are also the primary development targets, as they are the main modded versions being played at the end of 2024.
+* Vanilla's telemetry is now disabled by default.
+* Some bugs in dynamic resources on earlier versions have been fixed.
+* For the few who might play on Hypixel or other legacy servers using modern clients, you may be interested in the new `mixin.bugfix.missing_block_entities` option, which can fix chests being invisible on these servers.
 
 # 5.19.0
 
