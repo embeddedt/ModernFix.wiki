@@ -10,7 +10,7 @@ This release includes several new features targeted at reducing memory usage & w
 * All vanilla recipe ingredients have been heavily optimized for memory usage in general, and no longer permanently store a list of item stacks.
 * The data structures that back creative mode searching are now built on first access, rather than during world load. This brings a measurable reduction to world load and datapack reload time, at the cost of potentially introducing a short lagspike when the first character is typed into the creative search bar. A variation of this idea was added to vanilla in 1.21.
 * Time spent loading datapack data (recipes, loot tables, etc.) is now once again printed during world load, like it was back in 1.16.
-* It's now easier to determine which modded reload listeners cost the most time when using the undocumented `-Dmodernfix.debugReloaders=true` JVM option (which enables Minecraft's built-in resource reload profiling).
+* It's now easier to determine which modded reload listeners cost the most time when using the undocumented `-Dmodernfix.debugReloader=true` JVM option (which enables Minecraft's built-in resource reload profiling).
 * `mixin.perf.resourcepacks` has been rewritten for substantially improved performance.
 * A new `/modernfix mcfunctions` command has been added that shows which `.mcfunction` files are consuming the most tick time. This may be useful for identifying laggy MCreator mods.
 * Messages from mods that are printed using Java's builtin output facilities are now logged with the tag `[STDOUT]` and identifying information about the mod class. This should make it easier to identify the source of logspam in some cases. Players/modders familiar with Forge 1.12 will recall it provided the same functionality.
