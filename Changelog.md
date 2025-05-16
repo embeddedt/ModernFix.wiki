@@ -1,3 +1,30 @@
+# 5.22.0
+
+This release includes several new features targeted at reducing memory usage & world join times.
+
+* Dynamic resources now makes better use of its caching facilities when the Forge model baking event is running - this saves 8 seconds of launch time in All the Mods, on a Ryzen 7700X.
+* Dynamic resources now allows mods to see an emulated view of all models by default (previously mods had to be opted into this manually). This change should enable compatibility with more mods out of the box, provided they limit themselves to Forge model APIs instead of using mixins.
+* Tag-based vanilla recipe ingredients are now synced to the client directly rather than by syncing a full list of item stacks within the tag (similarly to vanilla 1.21.2+). This optimization is only applied when both the client & server have a new enough version of ModernFix installed. It brings several benefits:
+  * reduced network bandwidth usage & load time from no longer needing to encode/decode large lists of item stacks
+  * significantly reduced memory usage on the client from no longer needing to store many duplicated large lists of item stacks
+* All vanilla recipe ingredients have been heavily optimized for memory usage in general, and no longer permanently store a list of item stacks.
+* The data structures that back creative mode searching are now built on first access, rather than during world load. This brings a measurable reduction to world load and datapack reload time, at the cost of potentially introducing a short lagspike when the first character is typed into the creative search bar. A variation of this idea was added to vanilla in 1.21.
+* Time spent loading datapack data (recipes, loot tables, etc.) is now once again printed during world load, like it was back in 1.16.
+* It's now easier to determine which modded reload listeners cost the most time when using the undocumented `-Dmodernfix.debugReloaders=true` JVM option (which enables Minecraft's built-in resource reload profiling).
+* `mixin.perf.resourcepacks` has been rewritten for substantially improved performance.
+* A new `/modernfix mcfunctions` command has been added that shows which `.mcfunction` files are consuming the most tick time. This may be useful for identifying laggy MCreator mods.
+* Messages from mods that are printed using Java's builtin output facilities are now logged with the tag `[STDOUT]` and identifying information about the mod class. This should make it easier to identify the source of logspam in some cases. Players/modders familiar with Forge 1.12 will recall it provided the same functionality.
+
+Minor bugfixes:
+
+* `mixin.perf.dynamic_entity_renderers` compatibility has been slightly improved. However, this option is now considered deprecated and will likely be removed in a future release, as its benefits are neutralized by the approach mods use to add custom rendering to all entities.
+* `mixin.perf.reduce_blockstate_cache_rebuilds` no longer causes crashes in some mods that expect vanilla classes to load in a certain order.
+* Fixed a vanilla bug that could cause `RegistryOps` to throw a `ConcurrentModificationException`s in 1.20.1.
+
+Note: as per my [recent announcement](https://github.com/embeddedt/ModernFix/issues/547#issuecomment-2831618930), current development of ModernFix is focused on 1.20.1 and 1.21.1. Therefore, there are currently no planned releases for 1.21.4 or 1.21.5.
+
+
+
 # 5.20.0
 
 Hello everyone, it's been a long time since the last minor release. There are a few noteworthy changes:
