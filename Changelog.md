@@ -1,4 +1,4 @@
-# 5.23.0 (upcoming)
+# 5.23.0
 
 This is primarily a hotfix for issues discovered after the 5.22.0 release. Aside from that, there are a couple changes:
 
