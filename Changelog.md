@@ -1,3 +1,11 @@
+# 5.23.0 (upcoming)
+
+This is primarily a hotfix for issues discovered after the 5.22.0 release. Aside from that, there are a couple changes:
+
+* `mixin.feature.disable_unihex_font` has been removed & replaced by `mixin.perf.compress_unihex_font`, which tries to store the Unihex font data more efficiently in memory rather than not loading it. This avoids the tradeoff of needing to turn off the optimization by default.
+* The MC-183518 fix has been improved so the server thread remains asleep until the next tick, rather than waking up every millisecond, which should further improve efficiency.
+* Further microoptimizations have been made to dynamic resources.
+
 # 5.22.0
 
 This release includes several new features targeted at reducing memory usage & world join times.
