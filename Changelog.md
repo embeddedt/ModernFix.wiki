@@ -1,3 +1,7 @@
+# 5.23.1
+
+Fixed an issue with `mixin.perf.memoize_creative_tab_rebuilds` that caused buggy mods to prevent the creative tabs from populating properly. Kudos to Linguardium for debugging & raising awareness of this issue.
+
 # 5.23.0
 
 This is primarily a hotfix for issues discovered after the 5.22.0 release. Aside from that, there are a couple changes:
