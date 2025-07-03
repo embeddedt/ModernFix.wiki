@@ -1,3 +1,12 @@
+# 5.24.1
+
+(5.24.0 had the ingredient deduplication option on by default, but it caused unexpected bugs in some environments. Testing with the option manually reenabled is still appreciated.)
+
+* Added `mixin.perf.ingredient_item_deduplication`, which deduplicates item stacks within `Ingredient`s to further reduce memory usage.
+* Fixed it being impossible to properly disable `smart_ingredient_sync` on a client & disable it by default when CraftTweaker is on
+* Added logic to clear DFU caches periodically to avoid them consuming memory permanently
+
+
 # 5.23.1
 
 Fixed an issue with `mixin.perf.memoize_creative_tab_rebuilds` that caused buggy mods to prevent the creative tabs from populating properly. Kudos to Linguardium for debugging & raising awareness of this issue.
