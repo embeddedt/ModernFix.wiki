@@ -1,3 +1,14 @@
+# 5.25.0
+
+* Improved performance of surface rules by up to 10% (from @voidsong-dragonfly)
+* Cache vanilla worldgen registry snapshot instead of continuously recreating it
+* Reduce ResourcefulLib highlight memory usage by up to 150MB on 1.20
+* Rewrite `mixin.perf.dynamic_sounds`; it should no longer be incompatible with music resource packs
+* Fix some more dynamic resources compatibility issues on 1.20
+* Configure a better default value for vanilla `max.bg.threads` property by default (# of CPU cores - 3)
+* Add `mixin.feature.suppress_narrator_stacktrace` (prevents an ugly narrator stacktrace from appearing in the log on Linux systems where narrator dependencies are not available, from @dercommander323)
+* Fix an issue with the ingredient item stack cache on Forge
+
 # 5.24.1
 
 (5.24.0 had the ingredient deduplication option on by default, but it caused unexpected bugs in some environments. Testing with the option manually reenabled is still appreciated.)
