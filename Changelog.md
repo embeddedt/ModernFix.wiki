@@ -7,6 +7,7 @@ Other changes:
 * Slight speedup for code using Forge capabilities
 * Optimized memory usage of Forge's `ModFileScanData` class (can save 10-30MB in some packs)
 * Minor bugfixes
+* **Breaking change:** Using Spark to profile the game launch now requires an [additional step](https://github.com/embeddedt/ModernFix/wiki/Profiling-game-launches)
 
 Now that Fabric is no longer supported, ModernFix release files are built using NeoForge's toolchain. This switch may have introduced some minor mixin compatibility issues. Please report bugs if you find any.
 
