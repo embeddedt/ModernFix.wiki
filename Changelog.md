@@ -1,3 +1,15 @@
+# 5.26.0
+
+**This release drops support for Fabric.** Now, only Forge is supported on 1.20.1, and only NeoForge is supported on 1.21.1. As mentioned in previous announcements, the plan is to continue primary development on these two Minecraft versions until the community settles on a new major release.
+
+Other changes:
+
+* Slight speedup for code using Forge capabilities
+* Optimized memory usage of Forge's `ModFileScanData` class (can save 10-30MB in some packs)
+* Minor bugfixes
+
+Now that Fabric is no longer supported, ModernFix release files are built using NeoForge's toolchain. This switch may have introduced some minor mixin compatibility issues. Please report bugs if you find any.
+
 # 5.25.0
 
 * Improved performance of surface rules by up to 10% (from @voidsong-dragonfly)
