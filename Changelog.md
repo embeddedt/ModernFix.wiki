@@ -6,6 +6,7 @@ Other changes:
 
 * Slight speedup for code using Forge capabilities
 * Optimized memory usage of Forge's `ModFileScanData` class (can save 10-30MB in some packs)
+* Fix a vanilla design flaw that could cause KubeJS to consume extra memory after server reload
 * Minor bugfixes
 * **Breaking change:** Using Spark to profile the game launch now requires an [additional step](https://github.com/embeddedt/ModernFix/wiki/Profiling-game-launches)
 
