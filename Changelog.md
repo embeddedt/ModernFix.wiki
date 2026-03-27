@@ -9,6 +9,7 @@ This is a fairly substantial release with many performance & memory usage improv
   - On laptops or other devices affected by power/thermal constraints, this will likely speed up the world load as well
 - Added experimental `mixin.perf.faster_capabilities.bytecode_analysis` option to significantly improve efficiency of Forge capability lookups (1.20.1 only)
 - Fixed a major flaw in the Forge handshake system that caused a long delay while joining singleplayer or multiplayer worlds (on the order of 15-20 seconds in large modpacks like All the Mods 9)
+- Fixed `mixin.perf.cache_strongholds` being broken
 
 ## Memory usage
 
