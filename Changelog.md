@@ -1,3 +1,27 @@
+# 5.27.0 (upcoming)
+
+This is a fairly substantial release with many performance & memory usage improvements, as well as initial support for Minecraft 26.1.
+
+## Performance
+
+- Improved world generation speed for SURFACE stage (roughly 25% in vanilla, may be even better with worldgen mods)
+- Reduced CPU usage during singleplayer world load by waiting for the client to process data before server entities, etc. begin ticking
+  - On laptops or other devices affected by power/thermal constraints, this will likely speed up the world load as well
+- Added experimental `mixin.perf.faster_capabilities.bytecode_analysis` option to significantly improve efficiency of Forge capability lookups (1.20.1 only)
+- Fixed a major flaw in the Forge handshake system that caused a long delay while joining singleplayer or multiplayer worlds (on the order of 15-20 seconds in large modpacks like All the Mods 9)
+
+## Memory usage
+
+- Chunks outside of render/simulation distance that are only needed for world generation are now unloaded eagerly (`mixin.perf.release_protochunks`)
+- Fonts using the Unihex provider (Unicode) now consume less memory if unused (saves about 10MB)
+- Reduced the number of models kept permanently loaded when `mixin.perf.dynamic_resources` is enabled
+- Reduced memory usage of some types of chunks (used by world generation); impact scales with render/simulation distance
+- Reduced memory usage of JAR manifests (saves several megabytes in vanilla)
+
+## Misc
+
+- Added logic to protect the game from ConcurrentModificationExceptions in `SimpleReloadInstance` caused by buggy mods
+
 # 5.26.0
 
 **This release drops support for Fabric.** Now, only Forge is supported on 1.20.1, and only NeoForge is supported on 1.21.1. As mentioned in previous announcements, the plan is to continue primary development on these two Minecraft versions until the community settles on a new major release.
