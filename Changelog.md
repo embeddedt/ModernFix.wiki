@@ -10,7 +10,7 @@ This is a fairly substantial release with many performance & memory usage improv
 - Significantly improved the dispatch speed of Forge's `AttachCapabilitiesEvent`, which was previously a common hotspot in Spark profiles 
 - Added experimental `mixin.perf.faster_capabilities.bytecode_analysis` option to significantly improve efficiency of Forge capability lookups (1.20.1 only).
   - This will be enabled by default in a future release (likely 5.28.0) if there are no issue reports.
-- Fixed a major flaw in the Forge handshake system that caused a long delay while joining singleplayer or multiplayer worlds (on the order of 15-20 seconds in large modpacks like All the Mods 9)
+- Fixed a major flaw in the Forge handshake system (i.e. 1.20.1 only) that caused a long delay while joining singleplayer or multiplayer worlds, on the order of 15-20 seconds in large modpacks like All the Mods 9
 - Fixed `mixin.perf.cache_strongholds` being broken
 
 ## Memory usage
