@@ -24,6 +24,7 @@ This is a fairly substantial release with many performance & memory usage improv
 ## Bugfixes
 
 - Modified the timing of entities & block entities being added to chunks. This makes FULL chunks visible to mods slightly earlier but allows some buggy mods to work correctly without deadlocking the game.
+  - **Important:** If C2ME or other mods that patch the chunk system are installed, the fix will have no effect.
 - Added logic to protect the game from ConcurrentModificationExceptions in `SimpleReloadInstance` caused by buggy mods
 
 # 5.26.0
