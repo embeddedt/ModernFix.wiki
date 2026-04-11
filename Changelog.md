@@ -1,6 +1,19 @@
-# 5.27.0 (upcoming)
+# 5.27.0
 
 This is a fairly substantial release with many performance & memory usage improvements, as well as initial support for Minecraft 26.1.
+
+## Release logistics
+
+ModernFix is now released following "continuous deployment" practices. In simple terms, this means every new change on GitHub generates a corresponding release on CurseForge/Modrinth. Several mods & technologies you are familiar with already work this way, like (Neo)Forge & Just Enough Items.
+
+This should have no impact on stability of the mod for players & modpacks, as I plan to continue following the existing convention for minor & patch releases:
+
+- The patch version will bump on every commit, as mentioned above. Patches will fix bugs in existing features, but will not enable new functionality by default.
+- The minor version will be bumped when features are enabled by default.
+
+If anything, net stability will improve, as there will no longer be an arbitrarily long time from when an issue is "fixed in beta" to when said beta becomes an official release.
+
+Please use the issue tracker or Discord to reach out if you have complaints or other feedback about this change.
 
 ## Performance
 
