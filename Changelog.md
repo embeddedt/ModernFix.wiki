@@ -18,6 +18,7 @@ Please use the issue tracker or Discord to reach out if you have complaints or o
 ## Performance
 
 - Improved world generation speed for SURFACE stage (roughly 25% in vanilla, may be even better with worldgen mods)
+  - Credit to [@voidsong-dragonfly](https://github.com/voidsong-dragonfly) for pointing me to various bottlenecks in this area, and for providing very useful profiler reports
 - Reduced CPU usage during singleplayer world load by waiting for the client to process data before server entities, etc. begin ticking
   - On laptops or other devices affected by power/thermal constraints, this will likely speed up the world load as well
 - Significantly improved the dispatch speed of Forge's `AttachCapabilitiesEvent`, which was previously a common hotspot in Spark profiles 
