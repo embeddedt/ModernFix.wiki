@@ -14,6 +14,10 @@ ModernFix currently defines two stability levels:
 
 Modpacks or users wanting maximum stability should remain on GA unless they are comfortable troubleshooting issues and providing feedback.
 
+## Reporting issues
+
+If you have selected a stability level other than GA, please mention this when reporting an issue.
+
 ## Configuring the stability level
 
 By default, ModernFix runs with the `GA` stability level. Currently this can only be changed through a JVM system property. To enable Beta features, add the following JVM argument:
