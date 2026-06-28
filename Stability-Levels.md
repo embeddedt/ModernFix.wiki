@@ -20,12 +20,4 @@ If you have selected a stability level other than GA, please mention this when r
 
 ## Configuring the stability level
 
-By default, ModernFix runs with the `GA` stability level. Currently this can only be changed through a JVM system property. To enable Beta features, add the following JVM argument:
-
-```text
--Dmodernfix.stabilityLevel=BETA
-```
-
-This can typically be added to the game's Java arguments in your launcher or server startup script.
-
-In the future, I plan to make it possible to select stability levels via the regular `modernfix-mixins.properties` configuration file and/or an in-game option.
+By default, ModernFix runs with the `GA` stability level. Beta features can be enabled by adding `stability_level=BETA` in `config/modernfix-mixins.properties`, or by adding `-Dmodernfix.config.stability_level=BETA` to JVM arguments.
